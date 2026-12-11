@@ -32,6 +32,9 @@ API.interceptors.request.use(
 export const loginUser = (credentials) =>
   API.post("/auth/login", credentials);
 
+export const registerUser = (userData) =>
+  API.post("/auth/register", userData);
+
 // SERVICES
 export const getServices = () => API.get("/services");
 export const createService = (data) => API.post("/services", data);
