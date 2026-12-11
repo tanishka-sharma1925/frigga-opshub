@@ -39,6 +39,7 @@ export const getServices = async (req, res) => {
 };
 
 // GET single service
+
 export const getServiceById = async (req, res) => {
   try {
     const service = await Service.findById(req.params.id);
@@ -55,9 +56,16 @@ export const getServiceById = async (req, res) => {
       data: service,
     });
   } catch (error) {
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid service ID",
+      });
+    }
+
     res.status(500).json({
       success: false,
-      message: error.message,
+      message: "Server error while retrieving service",
     });
   }
 };

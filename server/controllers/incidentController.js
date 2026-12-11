@@ -38,6 +38,7 @@ export const getIncidents = async (req, res) => {
 };
 
 // GET incident by ID
+
 export const getIncidentById = async (req, res) => {
   try {
     const incident = await Incident.findById(req.params.id)
@@ -55,9 +56,16 @@ export const getIncidentById = async (req, res) => {
       data: incident,
     });
   } catch (error) {
-    res.status(400).json({
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid incident ID",
+      });
+    }
+
+    res.status(500).json({
       success: false,
-      message: error.message,
+      message: "Server error while retrieving incident",
     });
   }
 };

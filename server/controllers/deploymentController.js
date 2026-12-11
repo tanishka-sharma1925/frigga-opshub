@@ -55,9 +55,16 @@ export const getDeploymentById = async (req, res) => {
       data: deployment,
     });
   } catch (error) {
-    res.status(400).json({
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid deployment ID",
+      });
+    }
+
+    res.status(500).json({
       success: false,
-      message: error.message,
+      message: "Server error while retrieving deployment",
     });
   }
 };
