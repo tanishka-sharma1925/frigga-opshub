@@ -64,7 +64,5 @@ export const deleteAlert = (id) => API.delete(`/alerts/${id}`);
 
 // ACTIVITIES
 export const getActivities = () => API.get("/activities");
-export const createActivity = (data) =>
-  API.post("/activities", data);
 
 export default API;

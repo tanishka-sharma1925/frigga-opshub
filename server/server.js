@@ -13,6 +13,18 @@ import authRoutes from "./routes/authRoutes.js";
 
 dotenv.config();
 
+// Fail fast on missing required environment variables.
+const requiredEnvVars = ["JWT_SECRET", "MONGO_URI"];
+const missingEnvVars = requiredEnvVars.filter((name) => !process.env[name]);
+
+if (missingEnvVars.length > 0) {
+  console.error(
+    "Startup aborted: missing required environment variables:",
+    missingEnvVars.join(", ")
+  );
+  process.exit(1);
+}
+
 const app = express();
 
 // Middleware

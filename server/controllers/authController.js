@@ -40,9 +40,12 @@ export const loginUser = async (req, res) => {
   });
 }
 
-// Check JWT secret
+// Check JWT secret (defensive; server startup validation normally prevents this)
 if (!process.env.JWT_SECRET) {
-  throw new Error("JWT_SECRET is not configured");
+  return res.status(500).json({
+    success: false,
+    message: "Server misconfigured: JWT_SECRET is not configured",
+  });
 }
 
 // Generate JWT
