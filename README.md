@@ -1,6 +1,7 @@
 # Frigga OpsHub
 
 **A MERN-based Operations Management Dashboard**
+> **Note:** Frigga OpsHub is an independent project developed as part of the Frigga Cloud Labs MERN Practical Assessment. It is not an official Frigga Cloud product.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-blue?logo=vercel)](https://frigga-opshub.vercel.app)
 [![Backend](https://img.shields.io/badge/Backend-Render-46E3B7?logo=render)](https://frigga-opshub-api.onrender.com)
