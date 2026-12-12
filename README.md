@@ -131,7 +131,7 @@ The application is deployed using the following services:
 ### Deployment Architecture
 
 ```text
-             User / Recruiter
+                   User 
                     |
                     v
           Vercel - React Frontend
